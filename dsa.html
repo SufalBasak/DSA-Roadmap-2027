@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Roadmap & Study Sheet 2027</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Base typography and smooth rendering */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .topic-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 16px !important;
+      }
+      .topic-body {
+        display: block !important;
+      }
+      header {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #0f172a !important;
+      }
+      a.solve-link::after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Sticky Top Header & Overall Progress Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Title & Subtitle -->
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                  DSA Roadmap &amp; Study Sheet 2027
+                </h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                  2027 Edition
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                267 curated problems with direct practice links, day-wise plans &amp; live progress tracking
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Progress & Print Action -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex-1 md:w-72">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-600">Overall Progress</span>
+              <span class="text-blue-700" id="overall-progress-text">0 / 267 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+          <button id="btn-print" onclick="window.print()" class="no-print inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            Print Sheet
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Summary KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Problems</p>
+        <p class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">267</p>
+        <p class="mt-0.5 text-xs text-slate-500">Across 17 core topics</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Solved</p>
+        <p class="mt-1 text-2xl sm:text-3xl font-bold text-emerald-600" id="kpi-solved">0 <span class="text-sm font-semibold text-slate-400">(0%)</span></p>
+        <p class="mt-0.5 text-xs text-slate-500">Saved locally</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Remaining</p>
+        <p class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900" id="kpi-remaining">267</p>
+        <p class="mt-0.5 text-xs text-slate-500">Problems to master</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Est. Hours</p>
+        <p class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">328h</p>
+        <p class="mt-0.5 text-xs text-slate-500">~1 hr incl. revision</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm col-span-2 lg:col-span-1">
+        <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Active Plan</p>
+        <p class="mt-1 text-2xl sm:text-3xl font-bold text-blue-600" id="stat-active-plan">60 Days</p>
+        <p class="mt-0.5 text-xs text-slate-500" id="stat-active-pace">~5.5 hrs / day</p>
+      </div>
+    </section>
+
+    <!-- Study Guidelines Banner -->
+    <section class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 sm:p-5">
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h2 class="text-sm font-bold text-slate-900 mb-1.5">How to Use This 2027 Roadmap</h2>
+          <ul class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs sm:text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span><strong>Follow in sequence:</strong> Each topic builds on the previous one (Trees → Recursion, Graphs → Queues, DP → Recursion).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span><strong>Try for 20–30 minutes:</strong> Attempt every problem independently before checking editorials. Click <strong>Solve ↗</strong> to practice.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span><strong>Weekly revision day:</strong> Keep 1 day each week to re-solve problems you missed or struggled with.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Tabs & Day-Wise Study Plan Switcher -->
+    <section class="no-print bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full lg:w-auto">
+        <button id="tab-sheet" onclick="switchView('sheet')" class="flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
+          Day-Wise Sheet (267)
+        </button>
+        <button id="tab-roadmap" onclick="switchView('roadmap')" class="flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+          Roadmap &amp; Schedule
+        </button>
+      </div>
+
+      <!-- Segmented Study Plan Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Study Plan:</span>
+        <button onclick="setPlan('60')" data-plan="60" class="plan-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-blue-600 bg-blue-600 text-white shadow-sm transition-all cursor-pointer">
+          60-Day <span class="font-normal opacity-90">(~5.5h/day)</span>
+        </button>
+        <button onclick="setPlan('90')" data-plan="90" class="plan-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">
+          90-Day <span class="font-normal text-slate-500">(~3.5h/day)</span>
+        </button>
+        <button onclick="setPlan('120')" data-plan="120" class="plan-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">
+          120-Day <span class="font-normal text-slate-500">(~2.5h/day)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Roadmap Overview Table & Schedule -->
+    <section id="view-roadmap" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Topic-by-Topic Roadmap &amp; Schedule (2027)</h2>
+            <p class="text-xs text-slate-500">Showing schedule for the <strong id="roadmap-plan-label" class="text-blue-700">60-Day Plan (~5.5 hrs/day)</strong></p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            Total: 267 Problems • 328 Hours
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th class="px-5 py-3 w-12">#</th>
+                <th class="px-5 py-3">Topic</th>
+                <th class="px-5 py-3">Day Range</th>
+                <th class="px-5 py-3 text-center">Problems</th>
+                <th class="px-5 py-3 text-center">Est. Hours</th>
+                <th class="px-5 py-3 w-52">Progress</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JavaScript -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-50 border-t border-slate-200 font-bold text-slate-900 text-sm">
+                <td class="px-5 py-3.5" colspan="3">Total</td>
+                <td class="px-5 py-3.5 text-center">267</td>
+                <td class="px-5 py-3.5 text-center">328h</td>
+                <td class="px-5 py-3.5" id="roadmap-total-progress">0 / 267 (0%)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Complete Day-Wise DSA Sheet -->
+    <section id="view-sheet" class="space-y-4">
+      <!-- Search & Filter Controls -->
+      <div class="no-print bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+          <!-- Search Bar -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search problems, sub-categories, or topics..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+            />
+          </div>
+
+          <!-- Accordion & Reset Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleAllAccordions(true)" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer">
+              Expand All
+            </button>
+            <button onclick="toggleAllAccordions(false)" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer">
+              Collapse All
+            </button>
+            <button onclick="openResetModal()" class="px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 transition-colors cursor-pointer">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Pills Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <!-- Platform Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mr-1">Platform:</span>
+            <button onclick="setPlatformFilter('ALL')" data-platform="ALL" class="platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-blue-600 bg-blue-600 text-white transition-all cursor-pointer">All</button>
+            <button onclick="setPlatformFilter('LeetCode')" data-platform="LeetCode" class="platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">LeetCode</button>
+            <button onclick="setPlatformFilter('GFG')" data-platform="GFG" class="platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">GFG</button>
+            <button onclick="setPlatformFilter('Code360')" data-platform="Code360" class="platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">Code360</button>
+            <button onclick="setPlatformFilter('Theory')" data-platform="Theory" class="platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">Theory</button>
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mr-1">Status:</span>
+            <button onclick="setStatusFilter('ALL')" data-status="ALL" class="status-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-800 bg-slate-800 text-white transition-all cursor-pointer">All</button>
+            <button onclick="setStatusFilter('PENDING')" data-status="PENDING" class="status-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">Unsolved</button>
+            <button onclick="setStatusFilter('COMPLETED')" data-status="COMPLETED" class="status-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer">Solved</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm">
+        <p class="text-base font-semibold text-slate-800">No matching problems found</p>
+        <p class="text-sm text-slate-500 mt-1">Try adjusting your search query, platform filter, or status filter.</p>
+      </div>
+
+      <!-- Accordions Container -->
+      <div id="sheet-container" class="space-y-3">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-sm w-full p-6">
+      <h3 class="text-lg font-bold text-slate-900">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        This will uncheck all completed problems and clear your saved 2027 progress from local storage. This action cannot be undone.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition-colors cursor-pointer">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-white border-t border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+      <p>DSA Roadmap &amp; Study Sheet 2027 • 267 Problems • 17 Topics</p>
+      <p class="font-semibold text-slate-700">developeed by Sufal Basak</p>
+    </div>
+  </footer>
+
+  <script>
+    // Helper to build clean fallback search URL when an explicit URL isn't provided
+    function buildSearchUrl(title, platform) {
+      const q = encodeURIComponent(title.replace(/\[.*?\]/g, '').trim());
+      if (platform === "LeetCode") {
+        return `https://leetcode.com/problemset/?search=${q}`;
+      }
+      if (platform === "Code360") {
+        return `https://www.naukri.com/code360/problems?search=${q}`;
+      }
+      return `https://www.geeksforgeeks.org/search/${q}/`;
+    }
+
+    // Complete dataset of all 17 topics and 267 problems with direct practice links
+    const DSA_DATA = [
+      {
+        id: 1,
+        title: "Basics of programming",
+        problemsCount: 25,
+        hours: 27,
+        plans: { "60": "Day 1 to 5", "90": "Day 1 to 7", "120": "Day 1 to 10" },
+        groups: [
+          {
+            name: "Time & Space Complexity",
+            items: [
+              { title: "Learn about Time and Space Complexity", platform: "Theory", url: "https://www.geeksforgeeks.org/time-complexity-and-space-complexity/" },
+              { title: "What is TLE Error?", platform: "Theory", url: "https://www.geeksforgeeks.org/overcoming-time-limit-exceedtle/" },
+              { title: "Time Complexity of Common Python Operations", platform: "Theory", url: "https://www.geeksforgeeks.org/complexity-cheat-sheet-for-python-operations/" }
+            ]
+          },
+          {
+            name: "Basic Maths Logic Buildup",
+            items: [
+              { title: "Extraction of Digits", platform: "Theory", url: "https://www.geeksforgeeks.org/extract-digits-from-a-given-number/" },
+              { title: "Count Digits", platform: "Code360", url: "https://www.naukri.com/code360/problems/count-digits_8416387" },
+              { title: "Reverse a number", platform: "LeetCode", url: "https://leetcode.com/problems/reverse-integer/" },
+              { title: "Check palindrome", platform: "LeetCode", url: "https://leetcode.com/problems/palindrome-number/" },
+              { title: "Armstrong Number", platform: "LeetCode", url: "https://leetcode.com/problems/armstrong-number/" },
+              { title: "Print all Divisors of a number", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/all-divisors-of-a-number/1" },
+              { title: "Check Prime", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/prime-number2314/1" }
+            ]
+          },
+          {
+            name: "Recursion Basics",
+            items: [
+              { title: "Introduction to Recursion", platform: "Theory", url: "https://www.geeksforgeeks.org/introduction-to-recursion-2/" },
+              { title: "Print N times using Recursion", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/print-gfg-n-times/1" },
+              { title: "Print 1 to N without Loop", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/print-1-to-n-without-using-loops-1587115620/1" },
+              { title: "Print N to 1 without Loop", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/print-n-to-1-without-loop/1" },
+              { title: "Sum of first N natural numbers", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/sum-of-first-n-terms5843/1" },
+              { title: "Factorial of N numbers", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/factorial5739/1" },
+              { title: "Functional Recursion", platform: "Theory", url: "https://www.geeksforgeeks.org/recursion/" },
+              { title: "Reverse an Array without Loop", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/reverse-an-array/1" },
+              { title: "Check if String is palindrome", platform: "LeetCode", url: "https://leetcode.com/problems/valid-palindrome/" },
+              { title: "Fibonacci Series", platform: "LeetCode", url: "https://leetcode.com/problems/fibonacci-number/" },
+              { title: "Introduction to Recursion using Parameters", platform: "Theory", url: "https://www.geeksforgeeks.org/types-of-recursions/" }
+            ]
+          },
+          {
+            name: "Hashing",
+            items: [
+              { title: "[Pre Requirement] How to store frequency", platform: "Theory", url: "https://www.geeksforgeeks.org/counting-frequencies-of-array-elements/" },
+              { title: "Learn basics of hashing", platform: "Theory", url: "https://www.geeksforgeeks.org/hashing-data-structure/" },
+              { title: "Find the Frequency", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/find-the-frequency/1" },
+              { title: "Count Frequency in a range", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/frequency-of-array-elements-1587115620/1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Different types of Sorting",
+        problemsCount: 7,
+        hours: 9,
+        plans: { "60": "Day 6 to 7", "90": "Day 8 to 10", "120": "Day 11 to 13" },
+        groups: [
+          {
+            name: "Sorting Algorithms",
+            items: [
+              { title: "Selection Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/selection-sort/1" },
+              { title: "Bubble Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/bubble-sort/1" },
+              { title: "Insertion Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/insertion-sort/1" },
+              { title: "Merge Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/merge-sort/1" },
+              { title: "Quick Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/quick-sort/1" },
+              { title: "Recursive Bubble Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/recursive-bubble-sort/" },
+              { title: "Recursive Insertion Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/recursive-insertion-sort/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Problems on Arrays",
+        problemsCount: 22,
+        hours: 26,
+        plans: { "60": "Day 8 to 11", "90": "Day 11 to 17", "120": "Day 14 to 23" },
+        groups: [
+          {
+            name: "Easy",
+            items: [
+              { title: "Largest Element in an Array", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/largest-element-in-array4009/1" },
+              { title: "Second Largest Element in an Array without sorting", platform: "Code360", url: "https://www.naukri.com/code360/problems/ninja-and-the-second-order-elements_6581960" },
+              { title: "Check if the array is sorted", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1" },
+              { title: "Remove duplicates from Sorted array", platform: "LeetCode", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/" },
+              { title: "Right Rotate an array by one place", platform: "Theory", url: "https://www.geeksforgeeks.org/array-rotation/" },
+              { title: "Right rotate an array by K places", platform: "LeetCode", url: "https://leetcode.com/problems/rotate-array/" },
+              { title: "Move Zeros to end", platform: "LeetCode", url: "https://leetcode.com/problems/move-zeroes/" },
+              { title: "Linear Search", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/who-will-win-1587115621/1" },
+              { title: "Merge 2 sorted Arrays", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1" },
+              { title: "Find missing number in an array", platform: "LeetCode", url: "https://leetcode.com/problems/missing-number/" },
+              { title: "Maximum Consecutive Ones", platform: "LeetCode", url: "https://leetcode.com/problems/max-consecutive-ones/" }
+            ]
+          },
+          {
+            name: "Medium",
+            items: [
+              { title: "2Sum Problem", platform: "LeetCode", url: "https://leetcode.com/problems/two-sum/" },
+              { title: "Kadane's Algorithm, maximum subarray sum", platform: "LeetCode", url: "https://leetcode.com/problems/maximum-subarray/" },
+              { title: "Stock Buy and Sell", platform: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+              { title: "Rearrange the array in alternating positive and negative items", platform: "LeetCode", url: "https://leetcode.com/problems/rearrange-array-elements-by-sign/" },
+              { title: "Longest Consecutive Sequence in an Array", platform: "LeetCode", url: "https://leetcode.com/problems/longest-consecutive-sequence/" },
+              { title: "Learn 2D Matrix", platform: "Theory", url: "https://www.geeksforgeeks.org/introduction-to-matrix-or-grid-data-structure-and-algorithms-tutorial/" },
+              { title: "Set Matrix Zeros", platform: "LeetCode", url: "https://leetcode.com/problems/set-matrix-zeroes/" },
+              { title: "Rotate Matrix by 90 degrees", platform: "LeetCode", url: "https://leetcode.com/problems/rotate-image/" },
+              { title: "Print the matrix in spiral manner", platform: "LeetCode", url: "https://leetcode.com/problems/spiral-matrix/" }
+            ]
+          },
+          {
+            name: "Hard",
+            items: [
+              { title: "3-Sum Problem", platform: "LeetCode", url: "https://leetcode.com/problems/3sum/" },
+              { title: "4-Sum Problem", platform: "LeetCode", url: "https://leetcode.com/problems/4sum/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Binary Search",
+        problemsCount: 10,
+        hours: 12,
+        plans: { "60": "Day 12 to 14", "90": "Day 18 to 20", "120": "Day 24 to 27" },
+        groups: [
+          {
+            name: "Binary Search on 1D Arrays",
+            items: [
+              { title: "Binary Search to find X in sorted array", platform: "LeetCode", url: "https://leetcode.com/problems/binary-search/" },
+              { title: "Implement Lower Bound", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1" },
+              { title: "Implement Upper Bound", platform: "Code360", url: "https://www.naukri.com/code360/problems/implement-upper-bound_8165383" },
+              { title: "Search Insert Position", platform: "LeetCode", url: "https://leetcode.com/problems/search-insert-position/" },
+              { title: "Floor/Ceil in Sorted Array", platform: "Code360", url: "https://www.naukri.com/code360/problems/ceiling-in-a-sorted-array_1825401" },
+              { title: "Find the first or last occurrence of a given number in a sorted array", platform: "LeetCode", url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" },
+              { title: "Count occurrences of a number in a sorted array with duplicates", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/number-of-occurrence2259/1" },
+              { title: "Search in Rotated Sorted Array I", platform: "LeetCode", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/" },
+              { title: "Search in Rotated Sorted Array II", platform: "LeetCode", url: "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/" },
+              { title: "Find minimum in Rotated Sorted Array", platform: "LeetCode", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Strings",
+        problemsCount: 10,
+        hours: 12,
+        plans: { "60": "Day 15 to 16", "90": "Day 21 to 24", "120": "Day 28 to 31" },
+        groups: [
+          {
+            name: "Easy",
+            items: [
+              { title: "Remove outermost Parenthesis", platform: "LeetCode", url: "https://leetcode.com/problems/remove-outermost-parentheses/" },
+              { title: "Reverse words in a given string", platform: "LeetCode", url: "https://leetcode.com/problems/reverse-words-in-a-string/" },
+              { title: "Largest odd number in a string", platform: "LeetCode", url: "https://leetcode.com/problems/largest-odd-number-in-string/" },
+              { title: "Longest Common Prefix", platform: "LeetCode", url: "https://leetcode.com/problems/longest-common-prefix/" },
+              { title: "Isomorphic String", platform: "LeetCode", url: "https://leetcode.com/problems/isomorphic-strings/" },
+              { title: "Check whether one string is a rotation of another", platform: "LeetCode", url: "https://leetcode.com/problems/rotate-string/" },
+              { title: "Check if two strings are anagram of each other", platform: "LeetCode", url: "https://leetcode.com/problems/valid-anagram/" }
+            ]
+          },
+          {
+            name: "Medium",
+            items: [
+              { title: "Sort Characters by frequency", platform: "LeetCode", url: "https://leetcode.com/problems/sort-characters-by-frequency/" },
+              { title: "Maximum Nesting Depth of Parenthesis", platform: "LeetCode", url: "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/" },
+              { title: "Roman Number to Integer and vice versa", platform: "LeetCode", url: "https://leetcode.com/problems/roman-to-integer/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Linked List (Single LL, Double LL)",
+        problemsCount: 20,
+        hours: 25,
+        plans: { "60": "Day 17 to 20", "90": "Day 25 to 30", "120": "Day 32 to 41" },
+        groups: [
+          {
+            name: "Learn SLL",
+            items: [
+              { title: "Introduction to LinkedList", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/introduction-to-linked-list/1" },
+              { title: "Inserting a node in LinkedList", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/linked-list-insertion-1587115620/1" },
+              { title: "Deleting a node in LinkedList", platform: "LeetCode", url: "https://leetcode.com/problems/delete-node-in-a-linked-list/" },
+              { title: "Find the length of the linkedlist", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/count-nodes-of-linked-list/1" },
+              { title: "Search an element in the LL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1" },
+              { title: "Design Linked List", platform: "LeetCode", url: "https://leetcode.com/problems/design-linked-list/" }
+            ]
+          },
+          {
+            name: "Learn DLL",
+            items: [
+              { title: "Introduction to DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/introduction-to-doubly-linked-list/1" },
+              { title: "Insert a node in DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/insert-a-node-in-doubly-linked-list/1" },
+              { title: "Delete a node in DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/delete-node-in-doubly-linked-list/1" },
+              { title: "Reverse a DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1" }
+            ]
+          },
+          {
+            name: "Medium SLL",
+            items: [
+              { title: "Middle of a LinkedList [TortoiseHare Method]", platform: "LeetCode", url: "https://leetcode.com/problems/middle-of-the-linked-list/" },
+              { title: "Reverse a LinkedList [Iterative]", platform: "LeetCode", url: "https://leetcode.com/problems/reverse-linked-list/" },
+              { title: "Detect a loop in LL", platform: "LeetCode", url: "https://leetcode.com/problems/linked-list-cycle/" },
+              { title: "Find the starting point in LL", platform: "LeetCode", url: "https://leetcode.com/problems/linked-list-cycle-ii/" },
+              { title: "Length of Loop in LL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/find-length-of-loop/1" },
+              { title: "Segregate odd and even nodes in LL", platform: "LeetCode", url: "https://leetcode.com/problems/odd-even-linked-list/" },
+              { title: "Remove Nth node from the back of the LL", platform: "LeetCode", url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/" }
+            ]
+          },
+          {
+            name: "Medium DLL",
+            items: [
+              { title: "Delete all occurrences of a key in DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1" },
+              { title: "Find pairs with given sum in DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1" },
+              { title: "Remove duplicates from sorted DLL", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/remove-duplicates-from-a-sorted-doubly-linked-list/1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Bit Manipulation",
+        problemsCount: 11,
+        hours: 14,
+        plans: { "60": "Day 21 to 23", "90": "Day 31 to 34", "120": "Day 42 to 46" },
+        groups: [
+          {
+            name: "Learning",
+            items: [
+              { title: "Introduction to Bit Manipulation", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/bit-manipulation-1666686020/1" },
+              { title: "Check if the i-th bit is set or not", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/check-whether-k-th-bit-is-set-or-not-1587115620/1" },
+              { title: "Check if a number is odd or not", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/odd-or-even3618/1" },
+              { title: "Check if a number is power of 2 or not", platform: "LeetCode", url: "https://leetcode.com/problems/power-of-two/" },
+              { title: "Count the number of set bits", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/count-total-set-bits-1587115620/1" },
+              { title: "Set/Unset the rightmost unset bit", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/set-the-rightmost-unset-bit4436/1" },
+              { title: "Swap two numbers", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/swap-two-numbers3844/1" },
+              { title: "Divide two integers without using multiplication, division and mod operator", platform: "LeetCode", url: "https://leetcode.com/problems/divide-two-integers/" }
+            ]
+          },
+          {
+            name: "Problems",
+            items: [
+              { title: "Count number of bits to be flipped to convert A to B", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/" },
+              { title: "Find the number that appears odd number of times", platform: "LeetCode", url: "https://leetcode.com/problems/single-number/" },
+              { title: "Power Set", platform: "LeetCode", url: "https://leetcode.com/problems/subsets/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "Recursion",
+        problemsCount: 14,
+        hours: 18,
+        plans: { "60": "Day 24 to 26", "90": "Day 35 to 39", "120": "Day 47 to 52" },
+        groups: [
+          {
+            name: "Basic",
+            items: [
+              { title: "Print all subsequences/Power Set", platform: "LeetCode", url: "https://leetcode.com/problems/subsets/" },
+              { title: "Print all subsequences with Sum = K", platform: "GFG", url: "https://www.geeksforgeeks.org/find-all-subsequences-with-sum-equals-to-k/" },
+              { title: "Check if there exists a subsequence with sum K", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1" },
+              { title: "Count all subsequences with sum K", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1" }
+            ]
+          },
+          {
+            name: "Generate Subsequences",
+            items: [
+              { title: "Generate all binary strings", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/generate-all-binary-strings/1" },
+              { title: "Generate Parenthesis", platform: "LeetCode", url: "https://leetcode.com/problems/generate-parentheses/" },
+              { title: "Learn All Patterns of Subsequences", platform: "GFG", url: "https://www.geeksforgeeks.org/subarraysubstring-vs-subsequence-and-programs-to-generate-them/" },
+              { title: "Combination Sum", platform: "LeetCode", url: "https://leetcode.com/problems/combination-sum/" },
+              { title: "Combination Sum-II", platform: "LeetCode", url: "https://leetcode.com/problems/combination-sum-ii/" },
+              { title: "Subset Sum-I", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/subset-sums2234/1" },
+              { title: "Combination Sum-III", platform: "LeetCode", url: "https://leetcode.com/problems/combination-sum-iii/" },
+              { title: "Letter Combinations of a Phone number", platform: "LeetCode", url: "https://leetcode.com/problems/letter-combinations-of-a-phone-number/" }
+            ]
+          },
+          {
+            name: "Hard",
+            items: [
+              { title: "N Queen", platform: "LeetCode", url: "https://leetcode.com/problems/n-queens/" },
+              { title: "Rat in a Maze", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: "Stacks and Queues",
+        problemsCount: 18,
+        hours: 22,
+        plans: { "60": "Day 27 to 30", "90": "Day 40 to 45", "120": "Day 53 to 60" },
+        groups: [
+          {
+            name: "Basics",
+            items: [
+              { title: "Implement Stack using Arrays", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1" },
+              { title: "Implement Queue using Arrays", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implement-queue-using-array/1" },
+              { title: "Understand Deque in Python", platform: "GFG", url: "https://www.geeksforgeeks.org/deque-in-python/" },
+              { title: "Implement Stack using Queue", platform: "LeetCode", url: "https://leetcode.com/problems/implement-stack-using-queues/" },
+              { title: "Implement Queue using Stack", platform: "LeetCode", url: "https://leetcode.com/problems/implement-queue-using-stacks/" },
+              { title: "Implement stack using Linkedlist", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implement-stack-using-linked-list/1" },
+              { title: "Implement queue using Linkedlist", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/1" },
+              { title: "Check for balanced parenthesis", platform: "LeetCode", url: "https://leetcode.com/problems/valid-parentheses/" },
+              { title: "Implement Min Stack", platform: "LeetCode", url: "https://leetcode.com/problems/min-stack/" }
+            ]
+          },
+          {
+            name: "Conversions",
+            items: [
+              { title: "Infix to Postfix Conversion using Stack", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1" },
+              { title: "Prefix to Infix Conversion", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1" },
+              { title: "Prefix to Postfix Conversion", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1" },
+              { title: "Postfix to Prefix Conversion", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1" },
+              { title: "Postfix to Infix", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1" },
+              { title: "Convert Infix To Prefix Notation", platform: "GFG", url: "https://www.geeksforgeeks.org/convert-infix-prefix-notation/" }
+            ]
+          },
+          {
+            name: "Monotonic",
+            items: [
+              { title: "Next Greater Element", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1" },
+              { title: "Next Greater Element 2", platform: "LeetCode", url: "https://leetcode.com/problems/next-greater-element-ii/" },
+              { title: "Asteroid Collision", platform: "LeetCode", url: "https://leetcode.com/problems/asteroid-collision/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: "Sliding Window and Two Pointers",
+        problemsCount: 4,
+        hours: 5,
+        plans: { "60": "Day 31", "90": "Day 46 to 47", "120": "Day 61 to 62" },
+        groups: [
+          {
+            name: "Medium Problems",
+            items: [
+              { title: "Longest Substring Without Repeating Characters", platform: "LeetCode", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/" },
+              { title: "Max Consecutive Ones III", platform: "LeetCode", url: "https://leetcode.com/problems/max-consecutive-ones-iii/" },
+              { title: "Fruit Into Baskets", platform: "LeetCode", url: "https://leetcode.com/problems/fruit-into-baskets/" },
+              { title: "Maximum point you can obtain from cards", platform: "LeetCode", url: "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: "Greedy Algorithms",
+        problemsCount: 8,
+        hours: 10,
+        plans: { "60": "Day 32 to 33", "90": "Day 48 to 49", "120": "Day 63 to 66" },
+        groups: [
+          {
+            name: "Easy",
+            items: [
+              { title: "Assign Cookies", platform: "LeetCode", url: "https://leetcode.com/problems/assign-cookies/" },
+              { title: "Fractional Knapsack Problem", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1" },
+              { title: "Greedy algorithm to find minimum number of coins", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/-minimum-number-of-coins4426/1" },
+              { title: "Lemonade Change", platform: "LeetCode", url: "https://leetcode.com/problems/lemonade-change/" }
+            ]
+          },
+          {
+            name: "Medium / Hard",
+            items: [
+              { title: "N meetings in one room", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1" },
+              { title: "Jump Game", platform: "LeetCode", url: "https://leetcode.com/problems/jump-game/" },
+              { title: "Jump Game 2", platform: "LeetCode", url: "https://leetcode.com/problems/jump-game-ii/" },
+              { title: "Minimum number of platforms required for a railway", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 12,
+        title: "Binary Trees",
+        problemsCount: 14,
+        hours: 18,
+        plans: { "60": "Day 34 to 36", "90": "Day 50 to 54", "120": "Day 67 to 72" },
+        groups: [
+          {
+            name: "Traversal",
+            items: [
+              { title: "Introduction to Trees", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/introduction-to-trees/1" },
+              { title: "Create Binary Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/binary-tree-representation/1" },
+              { title: "Binary Tree Traversals in Binary Tree", platform: "Code360", url: "https://www.naukri.com/code360/problems/tree-traversal_981269" },
+              { title: "Preorder Traversal of Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-preorder-traversal/" },
+              { title: "Inorder Traversal of Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/" },
+              { title: "Post-order Traversal of Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-postorder-traversal/" },
+              { title: "Level order Traversal / spiral form", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-level-order-traversal/" }
+            ]
+          },
+          {
+            name: "Medium",
+            items: [
+              { title: "Height of a Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/" },
+              { title: "Check if the Binary tree is height-balanced or not", platform: "LeetCode", url: "https://leetcode.com/problems/balanced-binary-tree/" },
+              { title: "Diameter of Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/diameter-of-binary-tree/" },
+              { title: "Maximum path sum", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/" },
+              { title: "Top View of Binary Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1" },
+              { title: "Bottom View of Binary Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1" },
+              { title: "Right/Left View of Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-right-side-view/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 13,
+        title: "Binary Search Trees",
+        problemsCount: 12,
+        hours: 15,
+        plans: { "60": "Day 37 to 39", "90": "Day 55 to 58", "120": "Day 73 to 78" },
+        groups: [
+          {
+            name: "Intro",
+            items: [
+              { title: "Introduction to Binary Search Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/binary-search-trees/1" },
+              { title: "Search in a Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/search-in-a-binary-search-tree/" },
+              { title: "Find Min/Max in BST", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1" }
+            ]
+          },
+          {
+            name: "Practice",
+            items: [
+              { title: "Ceil in a Binary Search Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implementing-ceil-in-bst/1" },
+              { title: "Floor in a Binary Search Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/floor-in-bst/1" },
+              { title: "Insert a given Node in Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/insert-into-a-binary-search-tree/" },
+              { title: "Delete a Node in Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/delete-node-in-a-bst/" },
+              { title: "Morris Preorder/Inorder Traversal of a Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/" },
+              { title: "Find K-th smallest/largest element in BST", platform: "LeetCode", url: "https://leetcode.com/problems/kth-smallest-element-in-a-bst/" },
+              { title: "Check if a tree is a BST or BT", platform: "LeetCode", url: "https://leetcode.com/problems/validate-binary-search-tree/" },
+              { title: "LCA in Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" },
+              { title: "Inorder Successor/Predecessor in BST", platform: "LeetCode", url: "https://leetcode.com/problems/inorder-successor-in-bst/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 14,
+        title: "Heaps",
+        problemsCount: 13,
+        hours: 16,
+        plans: { "60": "Day 40 to 42", "90": "Day 59 to 63", "120": "Day 79 to 84" },
+        groups: [
+          {
+            name: "Intro",
+            items: [
+              { title: "Introduction to Priority Queues using Binary Heaps", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implementation-of-priority-queue-using-binary-heap/1" },
+              { title: "Heapify Algorithm", platform: "Theory", url: "https://www.geeksforgeeks.org/building-heap-from-array/" },
+              { title: "Build Heap from a Given Array", platform: "Theory", url: "https://www.geeksforgeeks.org/building-heap-from-array/" },
+              { title: "Implement Min Heap", platform: "Theory", url: "https://www.geeksforgeeks.org/min-heap-in-python/" },
+              { title: "Implement Max Heap", platform: "Theory", url: "https://www.geeksforgeeks.org/max-heap-in-python/" },
+              { title: "Check if an Array Represents a Min Heap", platform: "Theory", url: "https://www.geeksforgeeks.org/problems/does-array-represent-heap4345/1" },
+              { title: "Convert Min Heap to Max Heap", platform: "Theory", url: "https://www.geeksforgeeks.org/problems/convert-min-heap-to-max-heap-1666385109/1" }
+            ]
+          },
+          {
+            name: "Medium",
+            items: [
+              { title: "Kth largest element in an array", platform: "LeetCode", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/" },
+              { title: "Kth smallest element in an array", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1" },
+              { title: "Merge M sorted Lists", platform: "LeetCode", url: "https://leetcode.com/problems/merge-k-sorted-lists/" },
+              { title: "Replace each array element by its corresponding rank", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/replace-elements-by-its-rank-in-the-array/1" },
+              { title: "Task Scheduler", platform: "LeetCode", url: "https://leetcode.com/problems/task-scheduler/" },
+              { title: "Hands of Straights", platform: "LeetCode", url: "https://leetcode.com/problems/hand-of-straights/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 15,
+        title: "Graphs",
+        problemsCount: 47,
+        hours: 59,
+        plans: { "60": "Day 43 to 53", "90": "Day 64 to 79", "120": "Day 85 to 105" },
+        groups: [
+          {
+            name: "Intro",
+            items: [
+              { title: "Graph and Types", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/graph-and-vertices/1" },
+              { title: "Graph Representation", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/print-adjacency-list-1587115620/1" },
+              { title: "Connected Components", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-provinces/" },
+              { title: "BFS", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1" },
+              { title: "DFS", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1" }
+            ]
+          },
+          {
+            name: "BFS & DFS",
+            items: [
+              { title: "Rotten Oranges", platform: "LeetCode", url: "https://leetcode.com/problems/rotting-oranges/" },
+              { title: "Flood fill", platform: "LeetCode", url: "https://leetcode.com/problems/flood-fill/" },
+              { title: "Cycle Detection in undirected Graph (bfs)", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1" },
+              { title: "Cycle Detection in undirected Graph (dfs)", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1" },
+              { title: "0/1 Matrix", platform: "LeetCode", url: "https://leetcode.com/problems/01-matrix/" },
+              { title: "Surrounded Regions", platform: "LeetCode", url: "https://leetcode.com/problems/surrounded-regions/" },
+              { title: "Number of Enclaves", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-enclaves/" },
+              { title: "Word ladder - 1", platform: "LeetCode", url: "https://leetcode.com/problems/word-ladder/" },
+              { title: "Word ladder - 2", platform: "LeetCode", url: "https://leetcode.com/problems/word-ladder-ii/" },
+              { title: "Number of Islands", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-islands/" },
+              { title: "Number of Distinct Islands", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1" },
+              { title: "Bipartite Graph (DFS)", platform: "LeetCode", url: "https://leetcode.com/problems/is-graph-bipartite/" },
+              { title: "Cycle Detection in Directed Graph (DFS)", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1" }
+            ]
+          },
+          {
+            name: "Topo Sort",
+            items: [
+              { title: "Topo Sort", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/topological-sort/1" },
+              { title: "Kahn's Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/topological-sorting-indegree-based-solution/" },
+              { title: "Cycle Detection in Directed Graph (BFS)", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1" },
+              { title: "Course Schedule - I", platform: "LeetCode", url: "https://leetcode.com/problems/course-schedule/" },
+              { title: "Course Schedule - II", platform: "LeetCode", url: "https://leetcode.com/problems/course-schedule-ii/" },
+              { title: "Find eventual safe states (BFS)", platform: "LeetCode", url: "https://leetcode.com/problems/find-eventual-safe-states/" },
+              { title: "Find eventual safe states (DFS)", platform: "LeetCode", url: "https://leetcode.com/problems/find-eventual-safe-states/" },
+              { title: "Alien dictionary", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/alien-dictionary/1" }
+            ]
+          },
+          {
+            name: "Shortest Path",
+            items: [
+              { title: "Shortest Path in UG with unit weights", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph-having-unit-distance/1" },
+              { title: "Shortest Path in DAG", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph/1" },
+              { title: "Dijkstra's Algorithm [Using Priority Queue]", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1" },
+              { title: "Dijkstra's Algorithm [Using Set]", platform: "Theory", url: "https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-using-set-in-stl/" },
+              { title: "Why priority Queue is used in Dijkstra's Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-greedy-algo-7/" },
+              { title: "Print the Shortest Path", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/shortest-path-in-weighted-undirected-graph/1" },
+              { title: "Shortest path in a binary maze", platform: "LeetCode", url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/" },
+              { title: "Path with minimum effort", platform: "LeetCode", url: "https://leetcode.com/problems/path-with-minimum-effort/" },
+              { title: "Cheapest flights within k stops", platform: "LeetCode", url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/" },
+              { title: "Minimum steps to reach end by multiplication and mod", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1" },
+              { title: "Number of ways to arrive at destination", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/" },
+              { title: "Bellman Ford Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1" },
+              { title: "Floyd Warshall Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1" },
+              { title: "Find the city with smallest number of neighbors in threshold distance", platform: "LeetCode", url: "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" }
+            ]
+          },
+          {
+            name: "MST & DSU",
+            items: [
+              { title: "Minimum Spanning Tree", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1" },
+              { title: "Prim's Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/prims-minimum-spanning-tree-mst-greedy-algo-5/" },
+              { title: "Disjoint Set [Union by Rank]", platform: "GFG", url: "https://www.geeksforgeeks.org/union-by-rank-and-path-compression-in-union-find-algorithm/" },
+              { title: "Disjoint Set [Union by Size]", platform: "GFG", url: "https://www.geeksforgeeks.org/union-by-size-in-disjoint-set-data-structure/" },
+              { title: "Kruskal's Algorithm", platform: "GFG", url: "https://www.geeksforgeeks.org/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/" },
+              { title: "Number of Provinces", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/number-of-provinces/1" },
+              { title: "Number of operations to make network connected", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-operations-to-make-network-connected/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 16,
+        title: "Dynamic Programming",
+        problemsCount: 28,
+        hours: 35,
+        plans: { "60": "Day 54 to 59", "90": "Day 80 to 89", "120": "Day 106 to 118" },
+        groups: [
+          {
+            name: "Intro",
+            items: [
+              { title: "Dynamic Programming Introduction", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/introduction-to-dp/1" }
+            ]
+          },
+          {
+            name: "1D",
+            items: [
+              { title: "Climbing Stairs", platform: "LeetCode", url: "https://leetcode.com/problems/climbing-stairs/" },
+              { title: "Frog Jump", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/geek-jump/1" },
+              { title: "Maximum sum of non-adjacent elements", platform: "LeetCode", url: "https://leetcode.com/problems/house-robber/" },
+              { title: "House Robber 2", platform: "LeetCode", url: "https://leetcode.com/problems/house-robber-ii/" }
+            ]
+          },
+          {
+            name: "2D/3D Grids",
+            items: [
+              { title: "Ninja's Training", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/geeks-training/1" },
+              { title: "Grid Unique Paths: DP on Grids", platform: "LeetCode", url: "https://leetcode.com/problems/unique-paths/" },
+              { title: "Grid Unique Paths 2", platform: "LeetCode", url: "https://leetcode.com/problems/unique-paths-ii/" },
+              { title: "Minimum path sum in Grid", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-path-sum/" },
+              { title: "Minimum path sum in Triangular Grid", platform: "LeetCode", url: "https://leetcode.com/problems/triangle/" },
+              { title: "Minimum/Maximum Falling Path Sum", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-falling-path-sum/" },
+              { title: "3-d DP: Ninja and his friends", platform: "LeetCode", url: "https://leetcode.com/problems/cherry-pickup-ii/" }
+            ]
+          },
+          {
+            name: "Subsequences",
+            items: [
+              { title: "Subset sum equal to target", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1" },
+              { title: "Partition Equal Subset Sum", platform: "LeetCode", url: "https://leetcode.com/problems/partition-equal-subset-sum/" },
+              { title: "Partition Set Into 2 Subsets With Min Absolute Sum Diff", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1" },
+              { title: "Count Subsets with Sum K", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1" },
+              { title: "Count Partitions with Given Difference", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/partitions-with-given-difference/1" },
+              { title: "0/1 Knapsack", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1" }
+            ]
+          },
+          {
+            name: "Strings",
+            items: [
+              { title: "Longest Common Subsequence", platform: "LeetCode", url: "https://leetcode.com/problems/longest-common-subsequence/" },
+              { title: "Print Longest Common Subsequence", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/print-all-lcs-sequences3413/1" },
+              { title: "Longest Common Substring", platform: "GFG", url: "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1" },
+              { title: "Longest Palindromic Subsequence", platform: "LeetCode", url: "https://leetcode.com/problems/longest-palindromic-subsequence/" },
+              { title: "Minimum insertions to make string palindrome", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/" },
+              { title: "Minimum Insertions/Deletions to Convert String", platform: "LeetCode", url: "https://leetcode.com/problems/delete-operation-for-two-strings/" }
+            ]
+          },
+          {
+            name: "Stocks",
+            items: [
+              { title: "Best Time to Buy and Sell Stock", platform: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+              { title: "Buy and Sell Stock - II", platform: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" },
+              { title: "Buy and Sell Stocks III", platform: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/" },
+              { title: "Buy and Sell Stock IV", platform: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 17,
+        title: "Tries",
+        problemsCount: 4,
+        hours: 5,
+        plans: { "60": "Day 60", "90": "Day 90", "120": "Day 119 to 120" },
+        groups: [
+          {
+            name: "Introduction & Problems",
+            items: [
+              { title: "Implement TRIE | INSERT | SEARCH | STARTSWITH", platform: "LeetCode", url: "https://leetcode.com/problems/implement-trie-prefix-tree/" },
+              { title: "Implement Trie - 2 (Prefix Tree)", platform: "Code360", url: "https://www.naukri.com/code360/problems/implement-trie_1387095" },
+              { title: "Longest String with All Prefixes", platform: "Code360", url: "https://www.naukri.com/code360/problems/complete-string_2687860" },
+              { title: "Number of Distinct Substrings in a String", platform: "Code360", url: "https://www.naukri.com/code360/problems/count-distinct-substrings_985292" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Assign stable unique IDs and guarantee every item has a link
+    let totalProblemsCount = 0;
+    DSA_DATA.forEach(topic => {
+      let idx = 0;
+      topic.groups.forEach(group => {
+        group.items.forEach(item => {
+          item.id = `t${topic.id}_p${idx++}`;
+          if (!item.url) item.url = buildSearchUrl(item.title, item.platform);
+          totalProblemsCount++;
+        });
+      });
+    });
+
+    // Unique localStorage keys for 2027 edition
+    const STORAGE_KEY_PROGRESS = "dsa_roadmap_2027_progress";
+    const STORAGE_KEY_PLAN = "dsa_roadmap_2027_plan";
+
+    let completedMap = {};
+    let activePlan = "60";
+    let activePlatformFilter = "ALL";
+    let activeStatusFilter = "ALL";
+    let expandedTopics = new Set([1]); // Open first topic by default
+
+    const PLAN_META = {
+      "60": { label: "60 Days", pace: "~5.5 hrs / day", full: "60-Day Plan (~5.5 hrs/day)" },
+      "90": { label: "90 Days", pace: "~3.5 hrs / day", full: "90-Day Plan (~3.5 hrs/day)" },
+      "120": { label: "120 Days", pace: "~2.5 hrs / day", full: "120-Day Plan (~2.5 hrs/day)" }
+    };
+
+    function loadState() {
+      try {
+        const rawProgress = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (rawProgress) completedMap = JSON.parse(rawProgress) || {};
+        const rawPlan = localStorage.getItem(STORAGE_KEY_PLAN);
+        if (rawPlan && PLAN_META[rawPlan]) activePlan = rawPlan;
+      } catch (e) {
+        completedMap = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(completedMap));
+      } catch (e) {}
+    }
+
+    function savePlan() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PLAN, activePlan);
+      } catch (e) {}
+    }
+
+    function getPlatformBadgeClasses(platform) {
+      switch (platform) {
+        case "LeetCode":
+          return "bg-amber-50 text-amber-700 border-amber-200";
+        case "GFG":
+          return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        case "Code360":
+          return "bg-sky-50 text-sky-700 border-sky-200";
+        default:
+          return "bg-slate-100 text-slate-600 border-slate-200";
+      }
+    }
+
+    function getTopicStats(topic) {
+      let done = 0;
+      let total = 0;
+      topic.groups.forEach(g => {
+        g.items.forEach(item => {
+          total++;
+          if (completedMap[item.id]) done++;
+        });
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { done, total, pct };
+    }
+
+    function updateOverallProgress() {
+      let done = 0;
+      DSA_DATA.forEach(topic => {
+        topic.groups.forEach(g => {
+          g.items.forEach(item => {
+            if (completedMap[item.id]) done++;
+          });
+        });
+      });
+      const remaining = totalProblemsCount - done;
+      const pct = totalProblemsCount === 0 ? 0 : Math.round((done / totalProblemsCount) * 100);
+
+      document.getElementById("overall-progress-text").textContent = `${done} / ${totalProblemsCount} (${pct}%)`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("kpi-solved").innerHTML = `${done} <span class="text-sm font-semibold text-slate-400">(${pct}%)</span>`;
+      document.getElementById("kpi-remaining").textContent = remaining;
+
+      const roadmapTotalEl = document.getElementById("roadmap-total-progress");
+      if (roadmapTotalEl) {
+        roadmapTotalEl.textContent = `${done} / ${totalProblemsCount} (${pct}%)`;
+      }
+    }
+
+    function renderRoadmapTable() {
+      const tbody = document.getElementById("roadmap-table-body");
+      document.getElementById("roadmap-plan-label").textContent = PLAN_META[activePlan].full;
+
+      tbody.innerHTML = DSA_DATA.map(topic => {
+        const stats = getTopicStats(topic);
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors cursor-pointer" onclick="jumpToTopic(${topic.id})">
+            <td class="px-5 py-3.5 font-semibold text-slate-400">${topic.id}</td>
+            <td class="px-5 py-3.5 font-semibold text-slate-800 hover:text-blue-700">${topic.title}</td>
+            <td class="px-5 py-3.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 whitespace-nowrap">
+                ${topic.plans[activePlan]}
+              </span>
+            </td>
+            <td class="px-5 py-3.5 text-center font-medium text-slate-700">${topic.problemsCount}</td>
+            <td class="px-5 py-3.5 text-center text-slate-500">${topic.hours}h</td>
+            <td class="px-5 py-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${stats.pct}%;"></div>
+                </div>
+                <span class="text-xs font-semibold text-slate-600 w-12 text-right">${stats.done}/${stats.total}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSheet() {
+      const container = document.getElementById("sheet-container");
+      const emptyState = document.getElementById("empty-state");
+      const searchVal = document.getElementById("search-input").value.trim().toLowerCase();
+
+      const isFiltering = searchVal !== "" || activePlatformFilter !== "ALL" || activeStatusFilter !== "ALL";
+      let html = "";
+      let visibleTopicsCount = 0;
+
+      DSA_DATA.forEach(topic => {
+        const stats = getTopicStats(topic);
+        const topicMatchesSearch = topic.title.toLowerCase().includes(searchVal);
+
+        let groupsHtml = "";
+        let topicVisibleItems = 0;
+
+        topic.groups.forEach(group => {
+          const filteredItems = group.items.filter(item => {
+            const isDone = !!completedMap[item.id];
+            if (activePlatformFilter !== "ALL" && item.platform !== activePlatformFilter) return false;
+            if (activeStatusFilter === "COMPLETED" && !isDone) return false;
+            if (activeStatusFilter === "PENDING" && isDone) return false;
+            if (searchVal !== "" && !topicMatchesSearch && !item.title.toLowerCase().includes(searchVal) && !group.name.toLowerCase().includes(searchVal)) {
+              return false;
+            }
+            return true;
+          });
+
+          if (filteredItems.length === 0) return;
+          topicVisibleItems += filteredItems.length;
+
+          const itemsHtml = filteredItems.map(item => {
+            const isDone = !!completedMap[item.id];
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 hover:bg-slate-50 transition-colors group ${isDone ? 'bg-slate-50/60' : 'bg-white'}">
+                <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    ${isDone ? "checked" : ""}
+                    onchange="toggleProblem('${item.id}')"
+                    class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
+                  />
+                  <span class="text-sm font-medium transition-colors ${isDone ? 'line-through text-slate-400' : 'text-slate-800 group-hover:text-slate-950'}">
+                    ${item.title}
+                  </span>
+                </label>
+                <div class="flex items-center gap-2 pl-7 sm:pl-0 shrink-0">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getPlatformBadgeClasses(item.platform)}">
+                    ${item.platform}
+                  </span>
+                  <a
+                    href="${item.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="solve-link inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-colors"
+                    title="Open practice link for ${item.title}"
+                  >
+                    Solve
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          groupsHtml += `
+            <div class="border-t border-slate-100 first:border-t-0">
+              <div class="bg-slate-50/90 px-4 sm:px-5 py-2 flex items-center justify-between border-b border-slate-100">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">${group.name}</h4>
+                <span class="text-[11px] font-medium text-slate-400">${filteredItems.length} item${filteredItems.length > 1 ? 's' : ''}</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${itemsHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        if (topicVisibleItems === 0) return;
+        visibleTopicsCount++;
+
+        const isOpen = isFiltering || expandedTopics.has(topic.id);
+
+        html += `
+          <article id="topic-card-${topic.id}" class="topic-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition-shadow hover:shadow-md">
+            <!-- Accordion Header -->
+            <button
+              type="button"
+              onclick="toggleAccordion(${topic.id})"
+              class="w-full px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-left bg-white hover:bg-slate-50/60 transition-colors cursor-pointer"
+            >
+              <div class="flex items-start sm:items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0">
+                  ${topic.id}
+                </span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-900">${topic.title}</h3>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+                      ${topic.plans[activePlan]}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">${topic.problemsCount} problems • ~${topic.hours} estimated hours</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pl-11 sm:pl-0">
+                <div class="flex items-center gap-2.5 min-w-[130px]">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${stats.pct}%;"></div>
+                  </div>
+                  <span class="text-xs font-bold ${stats.pct === 100 ? 'text-emerald-600' : 'text-slate-600'} w-11 text-right">
+                    ${stats.done}/${stats.total}
+                  </span>
+                </div>
+                <svg class="no-print w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Accordion Body -->
+            <div class="topic-body border-t border-slate-200 ${isOpen ? 'block' : 'hidden'}">
+              ${groupsHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle("hidden", visibleTopicsCount > 0);
+    }
+
+    function toggleProblem(problemId) {
+      completedMap[problemId] = !completedMap[problemId];
+      if (!completedMap[problemId]) delete completedMap[problemId];
+      saveProgress();
+      updateOverallProgress();
+      renderRoadmapTable();
+      renderSheet();
+    }
+
+    function toggleAccordion(topicId) {
+      if (expandedTopics.has(topicId)) {
+        expandedTopics.delete(topicId);
+      } else {
+        expandedTopics.add(topicId);
+      }
+      renderSheet();
+    }
+
+    function toggleAllAccordions(expand) {
+      if (expand) {
+        DSA_DATA.forEach(t => expandedTopics.add(t.id));
+      } else {
+        expandedTopics.clear();
+      }
+      renderSheet();
+    }
+
+    function setPlan(planKey) {
+      if (!PLAN_META[planKey]) return;
+      activePlan = planKey;
+      savePlan();
+
+      document.querySelectorAll(".plan-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-plan") === planKey;
+        if (isActive) {
+          btn.className = "plan-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-blue-600 bg-blue-600 text-white shadow-sm transition-all cursor-pointer";
+          const span = btn.querySelector("span");
+          if (span) span.className = "font-normal opacity-90";
+        } else {
+          btn.className = "plan-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all cursor-pointer";
+          const span = btn.querySelector("span");
+          if (span) span.className = "font-normal text-slate-500";
+        }
+      });
+
+      document.getElementById("stat-active-plan").textContent = PLAN_META[planKey].label;
+      document.getElementById("stat-active-pace").textContent = PLAN_META[planKey].pace;
+
+      renderRoadmapTable();
+      renderSheet();
+    }
+
+    function setPlatformFilter(platform) {
+      activePlatformFilter = platform;
+      document.querySelectorAll(".platform-pill").forEach(btn => {
+        const isActive = btn.getAttribute("data-platform") === platform;
+        btn.className = isActive
+          ? "platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-blue-600 bg-blue-600 text-white transition-all cursor-pointer"
+          : "platform-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer";
+      });
+      renderSheet();
+    }
+
+    function setStatusFilter(status) {
+      activeStatusFilter = status;
+      document.querySelectorAll(".status-pill").forEach(btn => {
+        const isActive = btn.getAttribute("data-status") === status;
+        btn.className = isActive
+          ? "status-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-800 bg-slate-800 text-white transition-all cursor-pointer"
+          : "status-pill px-3 py-1 text-xs font-semibold rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all cursor-pointer";
+      });
+      renderSheet();
+    }
+
+    function switchView(view) {
+      const sheetView = document.getElementById("view-sheet");
+      const roadmapView = document.getElementById("view-roadmap");
+      const tabSheet = document.getElementById("tab-sheet");
+      const tabRoadmap = document.getElementById("tab-roadmap");
+
+      if (view === "roadmap") {
+        sheetView.classList.add("hidden");
+        roadmapView.classList.remove("hidden");
+        tabRoadmap.className = "flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+        tabSheet.className = "flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      } else {
+        roadmapView.classList.add("hidden");
+        sheetView.classList.remove("hidden");
+        tabSheet.className = "flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+        tabRoadmap.className = "flex-1 lg:flex-none px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      }
+    }
+
+    function jumpToTopic(topicId) {
+      expandedTopics.add(topicId);
+      switchView("sheet");
+      renderSheet();
+      setTimeout(() => {
+        const el = document.getElementById(`topic-card-${topicId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function confirmResetProgress() {
+      completedMap = {};
+      saveProgress();
+      updateOverallProgress();
+      renderRoadmapTable();
+      renderSheet();
+      closeResetModal();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      setPlan(activePlan);
+      updateOverallProgress();
+
+      document.getElementById("search-input").addEventListener("input", renderSheet);
+    });
+  </script>
+</body>
+</html>
